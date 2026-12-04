@@ -262,6 +262,17 @@ details.adv[open]>summary::after{transform:rotate(180deg)}
 #n,#a{text-transform:uppercase}
 .emp,.dayc .nm{text-transform:uppercase}
 @media (min-width:760px){.row{grid-template-columns:repeat(4,minmax(0,1fr))}.row .prev{grid-column:auto}}
+/* Opciones avanzadas: los tres botones del mismo tamano y sin selector de archivos a la vista */
+.r3{display:grid;grid-template-columns:1fr;gap:10px}
+.r3 .sec{margin:0;width:100%}
+#imp{display:none!important}
+@media (min-width:620px){.r3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Horas extra en verde (los negativos siguen en rojo) */
+:root{--xt:#15803d}
+@media (prefers-color-scheme:dark){:root{--xt:#4ade80}}
+.cnt .w:not(.neg){border-top-color:var(--xt)}
+.cnt .w:not(.neg) b{color:var(--xt)}
+.wk .e:not(.neg){color:var(--xt)}
 </style></head><body>
 <div class="hd"><img src="data:image/png;base64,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" alt="Wing Station"><div><h1>Registro de horas</h1></div></div>
 <div class="toast" id="tst"></div>
@@ -289,10 +300,9 @@ details.adv[open]>summary::after{transform:rotate(180deg)}
 <div class="err" id="er2"></div>
 <div id="l"></div>
 <details class="adv"><summary>⚙️ Opciones avanzadas</summary>
-<div class="card"><div class="row"><button class="sec" id="bx" style="margin:0">💾 Guardar respaldo</button><button class="sec" id="bi" style="margin:0">📂 Cargar respaldo</button></div>
+<div class="card"><div class="r3"><button class="sec" id="bx">💾 Guardar respaldo</button><button class="sec" id="bi">📂 Cargar respaldo</button><button class="sec" id="br">☁️ Reenviar TODO a Drive</button></div>
 <input type="file" id="imp" accept=".json,application/json" hidden>
 <button class="sec" id="bs" style="margin-top:10px;display:none">☁️ Reintentar envío a Drive</button>
-<button class="sec" id="br" style="margin-top:10px">☁️ Reenviar TODO a Drive</button>
 <div class="err" id="er3"></div>
 <div class="leg">Para pasar tus registros a otro celular: guarda el respaldo aquí y cárgalo allá. Los registros repetidos se omiten.</div></div>
 </details>
