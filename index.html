@@ -325,7 +325,8 @@ const pad=n=>String(n).padStart(2,'0'),DIA=420,SEM=2520;
 const MESN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const hoyL=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const today=hoyL();
-$('d').value=today;$('mes').value=today.slice(0,7);
+$('d').value=today;$('d').max=today;$('mes').value=today.slice(0,7);
+try{$('d').addEventListener('focus',function(){$('d').max=hoyL()})}catch(e){}
 const m=t=>{const[h,x]=t.split(':').map(Number);return h*60+x};
 const fmt=min=>{min=Math.round(min);const g=min<0?'-':'';min=Math.abs(min);return g+Math.floor(min/60)+':'+pad(min%60)+' h'};
 const H=v=>Math.round(v/60*100)/100;
@@ -466,6 +467,7 @@ $('cx').onclick=()=>{cancelEdit();render()};
 $('g').onclick=async()=>{
  const n0=nz($('n').value),a0=nz($('a').value),n=tc(n0),a=tc(a0),b=$('b').value.trim(),ti=$('t').value;
  if(!n||!a||!$('d').value||!$('e').value||!$('s').value||b===''||!ti){say('Completa todos los campos, incluida la tienda (si no hubo break, escribe 0).');return}
+ if($('d').value>hoyL()){say('Esa fecha todavía no llega. Solo puedes registrar días que ya pasaron.');return}
  const r={id:EDIT||Date.now()*1000+Math.floor(Math.random()*1000),ti,n,a,d:$('d').value,e:$('e').value,s:$('s').value,b:Math.max(0,Number(b))};
  if(EDITNR)r.nr=1;
  const c0=calc(r);
@@ -531,6 +533,7 @@ function addMark(n,a,ti,d,eid,kind,extra){
 function marcar(kind,comoSeLlama){
  const n0=nz($('n').value),a0=nz($('a').value),ti=$('t').value,d=$('d').value,b=$('b').value.trim();
  if(!n0||!a0||!ti||!d){say('Para registrar '+comoSeLlama+', completa tienda, fecha, nombre y apellido.');return}
+ if(d>hoyL()){say('Esa fecha todavía no llega. Solo puedes registrar días que ya pasaron.');return}
  let extra;
  if(kind==='nr'){
   if(!$('e').value||!$('s').value||b===''){say('Para la falta, llena el horario que debía cumplir: entrada, salida y break (0 si no tenía).');return}
