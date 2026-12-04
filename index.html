@@ -96,7 +96,7 @@ button.sec{background:var(--ch);box-shadow:none}
 .ok>div{background:var(--card);border-radius:24px;padding:26px 36px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);animation:pop .3s ease}
 .ok b{display:block;font-size:18px;margin-top:10px}.ok span{font-size:14px;color:var(--mu)}
 @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}@keyframes dr{to{stroke-dashoffset:0}}
-/* Adaptación a celular: todo el formulario en la primera pantalla */
+/* Pantallas pequeñas: todo el formulario en la primera vista */
 .row .prev{margin:0;align-self:end;height:50px;display:flex;flex-direction:column;justify-content:center;padding:2px 10px;min-width:0}
 .row .prev b{font-size:17px;line-height:1.2}.row .prev span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:480px){
@@ -317,7 +317,7 @@ details.adv[open]>summary::after{transform:rotate(180deg)}
 <input type="file" id="imp" accept=".json,application/json" hidden>
 <button class="sec" id="bs" style="margin-top:10px;display:none">☁️ Reintentar envío a Drive</button>
 <div class="err" id="er3"></div>
-<div class="leg">Para pasar tus registros a otro celular: guarda el respaldo aquí y cárgalo allá. Los registros repetidos se omiten.</div></div>
+<div class="leg">Para pasar tus registros a otro computador: guarda el respaldo aquí y cárgalo allá. Los registros repetidos se omiten.</div></div>
 </details>
 
 <div class="ok" id="ok"><div><svg width="84" height="84" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#0b8995"/><path d="M14 27l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40" style="animation:dr .4s .15s ease forwards"/></svg><b>Registro guardado</b><span id="oks"></span></div></div>
