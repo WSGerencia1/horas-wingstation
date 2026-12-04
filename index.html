@@ -395,7 +395,7 @@ function dayChip(){
   +'<span class="hr">'+DIAS[t.getUTCDay()]+' '+t.getUTCDate()+' de '+MESN[t.getUTCMonth()]+'  ·  '+(fes?'<b class="tf">festivo</b>':dom?'<b class="td">domingo</b>':'día ordinario')+'</span>'
   +'<span class="hr">Entrada '+h12(e)+'   →   Salida '+h12(s)+(min?'   ·   break '+min+' min':'   ·   sin break')+'</span>'}
 /* Envío a la base de datos en Drive (Google Sheets vía Apps Script) */
-const SYNC_URL='https://script.google.com/macros/s/AKfycbz1G22DEiOKVXCXmAAkJUAzi8aeBV9O40A2bhN-aatBhSols3fbo-tcY6MPhfY4dP7ySw/exec';
+const SYNC_URL='https://script.google.com/macros/s/AKfycbx-UXepFjuCxk9gst7EED5sX7sVzZDiyaPWMQwlgd04BhI0eYo4xGhJjjuDOM0WkqprWg/exec';
 let COLA=[],enviando=false;
 try{COLA=JSON.parse(localStorage.getItem('cola')||'[]')}catch(e){COLA=[]}
 const saveCola=()=>{try{localStorage.setItem('cola',JSON.stringify(COLA))}catch(e){}};
