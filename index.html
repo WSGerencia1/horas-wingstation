@@ -254,6 +254,7 @@ summary>span{display:flex;align-items:center;gap:6px;min-width:0}
 <div class="card"><div class="row"><button class="sec" id="bx" style="margin:0">💾 Guardar respaldo</button><button class="sec" id="bi" style="margin:0">📂 Cargar respaldo</button></div>
 <input type="file" id="imp" accept=".json,application/json" hidden>
 <button class="sec" id="bs" style="margin-top:10px;display:none">☁️ Reintentar envío a Drive</button>
+<button class="sec" id="bp" style="margin-top:10px">🔧 Probar conexión con Drive</button>
 <div class="err" id="er3"></div>
 <div class="leg">Para pasar tus registros a otro celular: guarda el respaldo aquí y cárgalo allá. Los registros repetidos se omiten.</div></div>
 
@@ -373,9 +374,11 @@ async function sincronizar(){
  const lote=COLA.slice(0,40);
  const cuerpo={registros:lote.filter(x=>x.k==='r').map(x=>x.v),borrar:lote.filter(x=>x.k==='d').map(x=>x.v)};
  try{
-  await fetch(SYNC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(cuerpo)});
+  const txt=JSON.stringify(cuerpo);let via='';
+  try{if(navigator.sendBeacon&&navigator.sendBeacon(SYNC_URL,new Blob([txt],{type:'text/plain;charset=utf-8'})))via='beacon'}catch(e){}
+  if(!via){await fetch(SYNC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:txt});via='fetch'}
   COLA=COLA.slice(lote.length);saveCola();
- }catch(err){enviando=false;estadoSync();return}
+ }catch(err){enviando=false;estadoSync();say('No se pudo enviar: '+((err&&err.message)||err),0,'er3');return}
  enviando=false;estadoSync();
  if(COLA.length)setTimeout(sincronizar,1500)}
 try{window.addEventListener('online',sincronizar)}catch(e){}
@@ -558,6 +561,14 @@ $('bx').onclick=async()=>{
  try{await bajar('respaldo-horas-'+new Date().toISOString().slice(0,10)+'.json',new Blob([JSON.stringify({app:'horas-ws',v:1,registros:R})],{type:'application/json'}));say('✅ Respaldo listo ('+R.length+' registros)',1,'er3')}
  catch(e){say(e&&(e.name==='AbortError'||e.code==='declined')?'Descarga cancelada.':'No se pudo guardar el respaldo.',0,'er3')}};
 $('bs').onclick=()=>{say('',0,'er3');sincronizar()};
+$('bp').onclick=async()=>{
+ const txt=JSON.stringify({registros:[],borrar:[],ping:true});
+ say('Enviando prueba…',1,'er3');
+ try{if(navigator.sendBeacon&&navigator.sendBeacon(SYNC_URL,new Blob([txt],{type:'text/plain;charset=utf-8'}))){
+   say('✅ Prueba enviada por sendBeacon. Abre Ejecuciones en Apps Script: debe aparecer un doPost de hace unos segundos.',1,'er3');return}}catch(e){}
+ try{await fetch(SYNC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:txt});
+  say('✅ Prueba enviada por fetch. Abre Ejecuciones en Apps Script: debe aparecer un doPost de hace unos segundos.',1,'er3')}
+ catch(e){say('❌ El envío no sale del navegador: '+((e&&e.message)||e),0,'er3')}};
 $('bi').onclick=()=>$('imp').click();
 $('imp').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return;
