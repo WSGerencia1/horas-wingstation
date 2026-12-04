@@ -254,17 +254,25 @@ details.adv[open]>summary::after{transform:rotate(180deg)}
  #cx{max-width:240px}
 }
 @media (max-width:480px){body{padding:10px 12px}.hd{padding:8px 12px}.hd h1{font-size:18px}h2{font-size:13px;margin:18px 0 8px}.card{padding:14px}.cnt b{font-size:16px}.row2{grid-template-columns:1fr}}
+/* Aviso flotante de guardado y envío */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(18px);background:var(--card);color:var(--tx);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:14px;padding:14px 22px;font-size:16px;font-weight:700;box-shadow:0 12px 34px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.w{border-left-color:var(--or)}
+/* Nombres siempre en mayúscula */
+#n,#a{text-transform:uppercase}
+.emp,.dayc .nm{text-transform:uppercase}
+@media (min-width:760px){.row{grid-template-columns:repeat(4,minmax(0,1fr))}.row .prev{grid-column:auto}}
 </style></head><body>
-<div class="hd"><img src="data:image/png;base64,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" alt="Wing Station"><div><h1>Registro de horas</h1><p>Llena los datos y toca «Guardar registro»</p></div></div>
-<div class="st" id="st">Cargando…</div>
+<div class="hd"><img src="data:image/png;base64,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" alt="Wing Station"><div><h1>Registro de horas</h1></div></div>
+<div class="toast" id="tst"></div>
 <datalist id="dn"></datalist><datalist id="da"></datalist>
 <div class="card" id="fc">
  <h2 style="margin-top:0">📝 Registrar jornada</h2>
  <div class="row">
   <div><label>Tienda *</label><select id="t"><option value="">Elige…</option><option>Aeropuerto</option><option>Cedritos</option><option>Calle 95</option><option>Colina</option><option>Pasadena</option><option>Chapinero</option><option>Normandía</option><option>Usaquén</option><option>Calle 85</option></select></div>
   <div><label>Fecha *</label><input id="d" type="date"></div>
-  <div><label>Nombre *</label><input id="n" autocomplete="off" autocapitalize="words" list="dn"></div>
-  <div><label>Apellido *</label><input id="a" autocomplete="off" autocapitalize="words" list="da"></div>
+  <div><label>Nombre *</label><input id="n" autocomplete="off" autocapitalize="characters" list="dn"></div>
+  <div><label>Apellido *</label><input id="a" autocomplete="off" autocapitalize="characters" list="da"></div>
   <div><label>Hora de entrada *</label><input id="e" type="time"></div>
   <div><label>Hora de salida *</label><input id="s" type="time"></div>
   <div><label>Break (minutos) *</label><input id="b" type="number" min="0" inputmode="numeric" placeholder="0 si no hubo"></div>
@@ -285,7 +293,6 @@ details.adv[open]>summary::after{transform:rotate(180deg)}
 <input type="file" id="imp" accept=".json,application/json" hidden>
 <button class="sec" id="bs" style="margin-top:10px;display:none">☁️ Reintentar envío a Drive</button>
 <button class="sec" id="br" style="margin-top:10px">☁️ Reenviar TODO a Drive</button>
-<button class="sec" id="bp" style="margin-top:10px">🔧 Probar conexión con Drive</button>
 <div class="err" id="er3"></div>
 <div class="leg">Para pasar tus registros a otro celular: guarda el respaldo aquí y cárgalo allá. Los registros repetidos se omiten.</div></div>
 </details>
@@ -296,7 +303,11 @@ const $=i=>document.getElementById(i);let R=[];
 const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const saveLocal=()=>{try{localStorage.setItem('ch',JSON.stringify(R))}catch(e){}};
 const loadLocal=()=>{try{R=JSON.parse(localStorage.getItem('ch')||'[]')}catch(e){R=[]}};
-function setStatus(msg,warn){const e=$('st');e.className='st'+(warn?' w':'');e.textContent=msg}
+function toast(msg,warn,fijo){
+ const t=$('tst');if(!t)return;
+ t.textContent=msg;t.className='toast on'+(warn?' w':'');
+ clearTimeout(toast.t);
+ if(!fijo)toast.t=setTimeout(function(){t.className='toast'},2400)}
 const pad=n=>String(n).padStart(2,'0'),DIA=420,SEM=2520;
 const MESN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const hoyL=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -340,7 +351,7 @@ function calc(r){
  return{tot,night,tipo,ord:tipo==='Ordinario'?tot:0,dom:tipo==='Dominical'?tot:0,fes:tipo==='Festivo'?tot:0,nl:tipo==='Ordinario'?night:0,nd:tipo==='Ordinario'?0:night,ext:0,nrh:0};
 }
 const nz=t=>t.trim().replace(/\s+/g,' ');
-const tc=t=>nz(t).toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());
+const tc=t=>nz(t).toUpperCase();
 const fold=t=>nz(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const key=r=>fold(r.n)+'|'+fold(r.a);
 const wk=d=>{const t=new Date(d+'T00:00:00Z');return new Date(t.getTime()-((t.getUTCDay()+6)%7)*864e5).toISOString().slice(0,10)};
@@ -377,7 +388,7 @@ function dayChip(){
        n0=nz($('n').value),a0=nz($('a').value);
  if(!ti||!d||!n0||!a0||!e||!s||b===''){box.innerHTML='';return}
  const ya=R.find(r=>fold(r.n)===fold(n0)&&fold(r.a)===fold(a0)),
-       nom=ya?ya.n:tc(n0),ape=ya?ya.a:tc(a0),
+       nom=tc(n0),ape=tc(a0),
        t=new Date(d+'T00:00:00Z'),fes=isHol(d),dom=t.getUTCDay()===0,min=Math.max(0,Number(b)||0);
  box.innerHTML='<span class="lb">Revisa antes de guardar</span>'
   +'<span class="nm">'+esc(nom)+' '+esc(ape)+'  ·  '+esc(ti)+'</span>'
@@ -396,9 +407,9 @@ function encolar(k,v){COLA.push({k:k,v:v});saveCola();estadoSync();sincronizar()
 function estadoSync(modo){
  const n=COLA.length,b=$('bs');
  if(b)b.style.display=n?'':'none';
- if(modo==='enviando')setStatus('⏳ Enviando '+n+' registro'+(n===1?'':'s')+' a Drive…');
- else if(!n)setStatus('🟢 Enviado a Drive. También queda una copia en este dispositivo.');
- else setStatus('⏳ '+n+' registro'+(n===1?'':'s')+' sin enviar. Se envían solos cuando vuelva la señal.',1)}
+ if(modo==='enviando')toast('⏳ Enviando '+n+' registro'+(n===1?'':'s')+' a Drive…',0,1);
+ else if(n)toast('⏳ '+n+' registro'+(n===1?'':'s')+' sin enviar. Se envían solos cuando vuelva la señal.',1,1);
+ else if(modo!=='inicio')toast('🟢 Guardado en Drive')}
 async function sincronizar(){
  if(enviando||!COLA.length)return;
  if(navigator.onLine===false){estadoSync();return}
@@ -440,7 +451,7 @@ function cancelEdit(quiet){
  ['n','a','e','s','b'].forEach(i=>$(i).value='');prev();if(!quiet)say('')}
 $('cx').onclick=()=>{cancelEdit();render()};
 $('g').onclick=async()=>{
- const n0=nz($('n').value),a0=nz($('a').value),ex=(n0&&a0)?R.find(r=>fold(r.n)===fold(n0)&&fold(r.a)===fold(a0)):null,n=ex?ex.n:tc(n0),a=ex?ex.a:tc(a0),b=$('b').value.trim(),ti=$('t').value;
+ const n0=nz($('n').value),a0=nz($('a').value),n=tc(n0),a=tc(a0),b=$('b').value.trim(),ti=$('t').value;
  if(!n||!a||!$('d').value||!$('e').value||!$('s').value||b===''||!ti){say('Completa todos los campos, incluida la tienda (si no hubo break, escribe 0).');return}
  const r={id:EDIT||Date.now()*1000+Math.floor(Math.random()*1000),ti,n,a,d:$('d').value,e:$('e').value,s:$('s').value,b:Math.max(0,Number(b))};
  if(EDITNR)r.nr=1;
@@ -480,7 +491,7 @@ function render(){
   else if(op==='d')pan=L.map(o=>{const tg=o.c.tipo==='Festivo'?' tf':o.c.tipo==='Dominical'?' td':o.c.tipo==='No remunerado'?' tn':'';
    return `<div class="rec"><div><b class="rd">${DN[new Date(o.r.d+'T00:00:00Z').getUTCDay()]} ${o.r.d.slice(8)}</b>${o.c.tipo!=='Ordinario'?`<span class="tag${tg}">${o.c.tipo}</span>`:''}<small>${o.r.desc?'Día de descanso':o.r.nr?'No se presentó · '+(o.r.e?'debía '+h12(o.r.e)+' → '+h12(o.r.s):'horario no registrado')+' · se descuenta de nómina':h12(o.r.e)+' → '+h12(o.r.s)+(o.r.b?' · break '+o.r.b+' min':'')+(o.c.night?' · 🌙 '+fmt(o.c.night):'')}</small></div><div class="rv"><b class="${o.r.nr?'nrv':''}">${o.r.desc?'😴':o.r.nr?'−'+fmt(o.c.nrh):fmt(o.c.tot)}</b>${(!o.r.desc&&!o.r.nr&&o.c.xd)?`<span class="dx${o.c.xd<0?' neg':''}">${o.c.xd>0?'+':''}${fmt(o.c.xd)}</span>`:''}${(o.r.desc||(o.r.nr&&!o.r.e))?'':`<button class="x ep" title="Corregir" onclick="edit(${o.r.id})">✏️</button>`}<button class="x" title="Eliminar" onclick="del(${o.r.id},this)">×</button></div></div>`}).join('');
   return `<div class="card"><div class="emp">${esc(s.n)} ${esc(s.a)}</div>
-  <div class="cnt"><div><b>${Math.round(s.dias.size+pe)}</b><span>Días de propina</span></div><div><b>${fmt(s.ord)}</b><span>Ordinarias</span></div><div><b>${fmt(s.dom)}</b><span>Dominicales</span></div><div><b>${fmt(s.fes)}</b><span>Festivas</span></div><div class="df"><b>${fmt(s.dom+s.fes)}</b><span>Dom. + festivas</span></div>
+  <div class="cnt"><div><b>${Math.round(s.dias.size+pe)}</b><span>Días de propina</span></div><div><b>${fmt(s.ord)}</b><span>Ordinarias</span></div><div><b>${fmt(s.dom)}</b><span>Dominicales</span></div><div><b>${fmt(s.fes)}</b><span>Festivas</span></div>
   <div><b>${fmt(s.nl)}</b><span>Noct. L–S</span></div><div><b>${fmt(s.nd)}</b><span>Noct. dominical</span></div><div><b>${fmt(s.tot)}</b><span>Total del mes</span></div><div class="w${s.ext<0?' neg':''}"><b>${s.ext>0?'+':''}${fmt(s.ext)}</b><span>Horas extra</span></div>${s.nrh?`<div class="nr"><b>−${fmt(s.nrh)}</b><span>no remuneradas · ${s.nrd.size} ${s.nrd.size===1?'falta':'faltas'} a descontar</span></div>`:''}</div>
   <div class="tabs">${tb('c','📅 Calendario')}${tb('w','📆 Semanas')}${tb('d','🗒️ Diario · '+L.length)}</div>${pan?`<div class="pan">${pan}</div>`:''}</div>`}).join(''):'<p style="color:var(--mu);text-align:center">Sin registros en este mes.</p>'}
 $('l').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tb');if(!b)return;const k=b.dataset.k,p=b.dataset.p;TAB[k]=TAB[k]===p?'':p;render()});
@@ -513,8 +524,7 @@ function marcar(kind,comoSeLlama){
   extra={e:$('e').value,s:$('s').value,b:Math.max(0,Number(b))};
   if(calc(Object.assign({nr:1,d},extra)).nrh<=0){say('El break es mayor o igual al turno que debía cumplir.');return}
  }
- const ex=R.find(r=>fold(r.n)===fold(n0)&&fold(r.a)===fold(a0));
- if(addMark(ex?ex.n:tc(n0),ex?ex.a:tc(a0),ti,d,'er',kind,extra)){
+ if(addMark(tc(n0),tc(a0),ti,d,'er',kind,extra)){
   (kind==='nr'?['n','a','e','s','b']:['n','a']).forEach(i=>$(i).value='');prev();lists();$('n').focus()}}
 $('gd').onclick=()=>marcar('desc','el descanso');
 $('gn').onclick=()=>marcar('nr','la falta no remunerada');
@@ -542,14 +552,6 @@ $('br').onclick=()=>{
  COLA=R.map(r=>({k:'r',v:paraEnviar(r)}));saveCola();estadoSync();
  say('Reenviando '+R.length+' registro'+(R.length===1?'':'s')+' a Drive. Espera a que el aviso de arriba quede en verde.',1,'er3');
  sincronizar()};
-$('bp').onclick=async()=>{
- const txt=JSON.stringify({registros:[],borrar:[],ping:true});
- say('Enviando prueba…',1,'er3');
- try{if(navigator.sendBeacon&&navigator.sendBeacon(SYNC_URL,new Blob([txt],{type:'text/plain;charset=utf-8'}))){
-   say('✅ Prueba enviada por sendBeacon. Abre Ejecuciones en Apps Script: debe aparecer un doPost de hace unos segundos.',1,'er3');return}}catch(e){}
- try{await fetch(SYNC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:txt});
-  say('✅ Prueba enviada por fetch. Abre Ejecuciones en Apps Script: debe aparecer un doPost de hace unos segundos.',1,'er3')}
- catch(e){say('❌ El envío no sale del navegador: '+((e&&e.message)||e),0,'er3')}};
 $('bi').onclick=()=>$('imp').click();
 $('imp').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -568,5 +570,5 @@ $('imp').onchange=async e=>{
   render();lists();
   say('✅ Se cargaron '+ok+' registros'+(sk?' · '+sk+' omitidos (repetidos o incompletos)':'')+(ok?'. Elige la tienda en «Ver tienda» para verlos.':''),ok?1:0,'er3')}
  catch(err){say('El archivo no es un respaldo válido.',0,'er3')}};
-loadLocal();lists();render();estadoSync();sincronizar();
+loadLocal();lists();render();estadoSync('inicio');sincronizar();
 </script></body></html>
