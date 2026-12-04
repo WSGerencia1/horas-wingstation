@@ -254,6 +254,7 @@ summary>span{display:flex;align-items:center;gap:6px;min-width:0}
 <div class="card"><div class="row"><button class="sec" id="bx" style="margin:0">💾 Guardar respaldo</button><button class="sec" id="bi" style="margin:0">📂 Cargar respaldo</button></div>
 <input type="file" id="imp" accept=".json,application/json" hidden>
 <button class="sec" id="bs" style="margin-top:10px;display:none">☁️ Reintentar envío a Drive</button>
+<button class="sec" id="br" style="margin-top:10px">☁️ Reenviar TODO a Drive</button>
 <button class="sec" id="bp" style="margin-top:10px">🔧 Probar conexión con Drive</button>
 <div class="err" id="er3"></div>
 <div class="leg">Para pasar tus registros a otro celular: guarda el respaldo aquí y cárgalo allá. Los registros repetidos se omiten.</div></div>
@@ -561,6 +562,11 @@ $('bx').onclick=async()=>{
  try{await bajar('respaldo-horas-'+new Date().toISOString().slice(0,10)+'.json',new Blob([JSON.stringify({app:'horas-ws',v:1,registros:R})],{type:'application/json'}));say('✅ Respaldo listo ('+R.length+' registros)',1,'er3')}
  catch(e){say(e&&(e.name==='AbortError'||e.code==='declined')?'Descarga cancelada.':'No se pudo guardar el respaldo.',0,'er3')}};
 $('bs').onclick=()=>{say('',0,'er3');sincronizar()};
+$('br').onclick=()=>{
+ if(!R.length){say('No hay registros guardados en este dispositivo.',0,'er3');return}
+ COLA=R.map(r=>({k:'r',v:paraEnviar(r)}));saveCola();estadoSync();
+ say('Reenviando '+R.length+' registro'+(R.length===1?'':'s')+' a Drive. Espera a que el aviso de arriba quede en verde.',1,'er3');
+ sincronizar()};
 $('bp').onclick=async()=>{
  const txt=JSON.stringify({registros:[],borrar:[],ping:true});
  say('Enviando prueba…',1,'er3');
