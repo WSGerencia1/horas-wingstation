@@ -11,9 +11,6 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script>window.XLSX_BASE=window.XLSX;</script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 <style>
 :root{--bg:#ecf9f9;--card:#fff;--tx:#12303a;--mu:#4d6c75;--ac:#0d9aa8;--btn:#0b8995;--bd:#c6e4e7;--ok:#0a7f8c;--ch:#e0f5f6;--wa:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b1e;--card:#15292d;--tx:#e8f6f7;--mu:#9bbcc2;--ac:#2cc4d2;--bd:#27444a;--ok:#4fd8e4;--ch:#1b3a40;--wa:#fbbf24}}
@@ -223,6 +220,40 @@ summary>span{display:flex;align-items:center;gap:6px;min-width:0}
 .leg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .leg .k{margin:0;width:12px;height:12px;flex-shrink:0}
 .legc{font-size:13px;color:var(--tx);margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);font-weight:600}
+/* ---- Pantalla de computador y jerarquía de títulos ---- */
+body{max-width:980px;padding:22px 24px 40px}
+.hd{padding:16px 20px;border-radius:20px}
+.hd h1{font-size:24px;letter-spacing:-0.01em}
+h2{font-size:15px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);margin:26px 0 12px;gap:10px}
+h2::before{width:28px;height:3px;border-radius:2px;background:var(--ac)}
+#fc h2{display:block;font-size:15px}
+.card{padding:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;max-width:520px}
+.emp{font-size:20px}
+.cnt{grid-template-columns:repeat(3,1fr);gap:8px}
+.cnt div{padding:9px 6px;border-radius:12px}
+.cnt b{font-size:19px;line-height:1.2}
+.cnt span{font-size:11px;margin-top:3px}
+/* suma de dominicales y festivas, en un tono más profundo del mismo azul */
+.cnt div.df{background:#cfe9ec;border-top-color:var(--dmc)}
+.cnt div.df b{color:#06424b}.cnt div.df span{color:#2d5a62}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cnt div.df{background:#17454d}
+ :root:not([data-theme="light"]) .cnt div.df b{color:#9fe3ec}
+ :root:not([data-theme="light"]) .cnt div.df span{color:#8ab8c0}}
+/* Opciones avanzadas, fuera del camino diario */
+details.adv{border:0;margin-top:30px}
+details.adv>summary{font-size:13px;font-weight:600;color:var(--mu);opacity:.75;justify-content:flex-start;gap:8px}
+details.adv>summary::after{content:"";margin-left:4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--mu);transition:transform .2s}
+details.adv[open]>summary::after{transform:rotate(180deg)}
+@media (min-width:760px){
+ .row{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .row .prev{grid-column:3}
+ .cnt{grid-template-columns:repeat(5,1fr)}
+ .btns{grid-template-columns:2fr 1fr 1fr}
+ .btns #g{grid-column:auto}
+ #cx{max-width:240px}
+}
+@media (max-width:480px){body{padding:10px 12px}.hd{padding:8px 12px}.hd h1{font-size:18px}h2{font-size:13px;margin:18px 0 8px}.card{padding:14px}.cnt b{font-size:16px}.row2{grid-template-columns:1fr}}
 </style></head><body>
 <div class="hd"><img src="data:image/png;base64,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" alt="Wing Station"><div><h1>Registro de horas</h1><p>Llena los datos y toca «Guardar registro»</p></div></div>
 <div class="st" id="st">Cargando…</div>
@@ -246,11 +277,10 @@ summary>span{display:flex;align-items:center;gap:6px;min-width:0}
 </div>
 
 <h2>📊 Resumen del mes</h2>
-<div class="fl"><label>Ver tienda</label><select id="ft"><option>Aeropuerto</option><option>Cedritos</option><option>Calle 95</option><option>Colina</option><option>Pasadena</option><option>Chapinero</option><option>Normandía</option><option>Usaquén</option><option>Calle 85</option></select></div>
-<div class="bar"><div><label>Mes</label><input id="mes" type="month"></div><button class="sec" id="x">⬇ Descargar Excel</button></div>
+<div class="row2"><div><label>Ver tienda</label><select id="ft"><option>Aeropuerto</option><option>Cedritos</option><option>Calle 95</option><option>Colina</option><option>Pasadena</option><option>Chapinero</option><option>Normandía</option><option>Usaquén</option><option>Calle 85</option></select></div><div><label>Mes</label><input id="mes" type="month"></div></div>
 <div class="err" id="er2"></div>
 <div id="l"></div>
-<h2>🔁 Respaldo de datos</h2>
+<details class="adv"><summary>⚙️ Opciones avanzadas</summary>
 <div class="card"><div class="row"><button class="sec" id="bx" style="margin:0">💾 Guardar respaldo</button><button class="sec" id="bi" style="margin:0">📂 Cargar respaldo</button></div>
 <input type="file" id="imp" accept=".json,application/json" hidden>
 <button class="sec" id="bs" style="margin-top:10px;display:none">☁️ Reintentar envío a Drive</button>
@@ -258,6 +288,7 @@ summary>span{display:flex;align-items:center;gap:6px;min-width:0}
 <button class="sec" id="bp" style="margin-top:10px">🔧 Probar conexión con Drive</button>
 <div class="err" id="er3"></div>
 <div class="leg">Para pasar tus registros a otro celular: guarda el respaldo aquí y cárgalo allá. Los registros repetidos se omiten.</div></div>
+</details>
 
 <div class="ok" id="ok"><div><svg width="84" height="84" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#0b8995"/><path d="M14 27l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40" style="animation:dr .4s .15s ease forwards"/></svg><b>Registro guardado</b><span id="oks"></span></div></div>
 <script>
@@ -449,7 +480,7 @@ function render(){
   else if(op==='d')pan=L.map(o=>{const tg=o.c.tipo==='Festivo'?' tf':o.c.tipo==='Dominical'?' td':o.c.tipo==='No remunerado'?' tn':'';
    return `<div class="rec"><div><b class="rd">${DN[new Date(o.r.d+'T00:00:00Z').getUTCDay()]} ${o.r.d.slice(8)}</b>${o.c.tipo!=='Ordinario'?`<span class="tag${tg}">${o.c.tipo}</span>`:''}<small>${o.r.desc?'Día de descanso':o.r.nr?'No se presentó · '+(o.r.e?'debía '+h12(o.r.e)+' → '+h12(o.r.s):'horario no registrado')+' · se descuenta de nómina':h12(o.r.e)+' → '+h12(o.r.s)+(o.r.b?' · break '+o.r.b+' min':'')+(o.c.night?' · 🌙 '+fmt(o.c.night):'')}</small></div><div class="rv"><b class="${o.r.nr?'nrv':''}">${o.r.desc?'😴':o.r.nr?'−'+fmt(o.c.nrh):fmt(o.c.tot)}</b>${(!o.r.desc&&!o.r.nr&&o.c.xd)?`<span class="dx${o.c.xd<0?' neg':''}">${o.c.xd>0?'+':''}${fmt(o.c.xd)}</span>`:''}${(o.r.desc||(o.r.nr&&!o.r.e))?'':`<button class="x ep" title="Corregir" onclick="edit(${o.r.id})">✏️</button>`}<button class="x" title="Eliminar" onclick="del(${o.r.id},this)">×</button></div></div>`}).join('');
   return `<div class="card"><div class="emp">${esc(s.n)} ${esc(s.a)}</div>
-  <div class="cnt"><div><b>${Math.round(s.dias.size+pe)}</b><span>Días de propina</span></div><div><b>${fmt(s.ord)}</b><span>Ordinarias</span></div><div><b>${fmt(s.dom)}</b><span>Dominicales</span></div><div><b>${fmt(s.fes)}</b><span>Festivas</span></div>
+  <div class="cnt"><div><b>${Math.round(s.dias.size+pe)}</b><span>Días de propina</span></div><div><b>${fmt(s.ord)}</b><span>Ordinarias</span></div><div><b>${fmt(s.dom)}</b><span>Dominicales</span></div><div><b>${fmt(s.fes)}</b><span>Festivas</span></div><div class="df"><b>${fmt(s.dom+s.fes)}</b><span>Dom. + festivas</span></div>
   <div><b>${fmt(s.nl)}</b><span>Noct. L–S</span></div><div><b>${fmt(s.nd)}</b><span>Noct. dominical</span></div><div><b>${fmt(s.tot)}</b><span>Total del mes</span></div><div class="w${s.ext<0?' neg':''}"><b>${s.ext>0?'+':''}${fmt(s.ext)}</b><span>Horas extra</span></div>${s.nrh?`<div class="nr"><b>−${fmt(s.nrh)}</b><span>no remuneradas · ${s.nrd.size} ${s.nrd.size===1?'falta':'faltas'} a descontar</span></div>`:''}</div>
   <div class="tabs">${tb('c','📅 Calendario')}${tb('w','📆 Semanas')}${tb('d','🗒️ Diario · '+L.length)}</div>${pan?`<div class="pan">${pan}</div>`:''}</div>`}).join(''):'<p style="color:var(--mu);text-align:center">Sin registros en este mes.</p>'}
 $('l').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tb');if(!b)return;const k=b.dataset.k,p=b.dataset.p;TAB[k]=TAB[k]===p?'':p;render()});
@@ -457,62 +488,6 @@ $('mes').addEventListener('input',render);$('ft').addEventListener('input',rende
 $('t').addEventListener('change',()=>{try{localStorage.setItem('tienda',$('t').value)}catch(e){}if($('t').value){$('ft').value=$('t').value;render()}});
 try{const t0=localStorage.getItem('tienda');if(t0){$('t').value=t0;$('ft').value=t0}}catch(e){}
 
-/* Hoja con estilo sobrio: título, encabezado en color, bordes finos y filtros */
-function hoja(titulo,sub,hd,filas,total,anchos,dec){
- const aoa=[[titulo],[sub],[],hd,...filas];if(total)aoa.push(total);
- const ws=XLSX.utils.aoa_to_sheet(aoa),nc=hd.length,last=aoa.length-1;
- ws['!cols']=anchos.map(w=>({wch:w}));
- ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:nc-1}},{s:{r:1,c:0},e:{r:1,c:nc-1}}];
- ws['!rows']=[{hpt:22},{hpt:15},{hpt:6},{hpt:26}];
- const B={style:'thin',color:{rgb:'D7DEE0'}},bd={top:B,bottom:B,left:B,right:B},
-       cel=(r,c)=>ws[XLSX.utils.encode_cell({r,c})];
- let t=cel(0,0);if(t)t.s={font:{bold:true,sz:14,color:{rgb:'12303A'}}};
- t=cel(1,0);if(t)t.s={font:{sz:11,color:{rgb:'6B7A80'}}};
- for(let c=0;c<nc;c++){const h=cel(3,c);if(h)h.s={font:{bold:true,sz:11,color:{rgb:'FFFFFF'}},fill:{fgColor:{rgb:'0B8995'}},alignment:{horizontal:c<2?'left':'center',vertical:'center',wrapText:true},border:bd}}
- for(let r=4;r<=last;r++){const esT=!!total&&r===last;
-  for(let c=0;c<nc;c++){const d=cel(r,c);if(!d)continue;
-   const st={font:{bold:esT,sz:11},alignment:{horizontal:c<2?'left':'right'},border:bd};
-   if(esT)st.fill={fgColor:{rgb:'EDF5F6'}};
-   d.s=st;if(dec.indexOf(c)>=0&&typeof d.v==='number')d.z='0.00'}}
- return ws}
-async function exportar(){
- const mes=$('mes').value,ft=$('ft').value,A=all(),M=A.filter(o=>o.r.d.slice(0,7)===mes&&(!ft||o.r.ti===ft));
- if(!M.length){say('No hay registros en el mes seleccionado.',0,'er2');return}
- const yy=mes.slice(0,4),mm=+mes.slice(5,7),etq=MESN[mm-1]+' '+yy,
-       T='WING STATION · REPORTE DE RECARGOS',
-       sub=(ft||'Todas las tiendas')+'  ·  '+etq+'  ·  generado el '+new Date().toLocaleDateString('es-CO');
- /* 1. Resumen del mes por empleado */
- const S=agg(M),
-  hd1=['Nombre','Apellido','Horas laboradas','Ordinarias','Dominicales','Festivas','Nocturnas L-S','Nocturnas dominicales','Horas extra','Horas no remuneradas','Días de propina'],
-  f1=S.map(s=>[s.n,s.a,H(s.tot),H(s.ord),H(s.dom),H(s.fes),H(s.nl),H(s.nd),H(s.ext),H(s.nrh),Math.round(s.dias.size+PE(s.ext))]),
-  sum=i=>Math.round(f1.reduce((x,r)=>x+r[i],0)*100)/100,
-  t1=['TOTAL','',sum(2),sum(3),sum(4),sum(5),sum(6),sum(7),sum(8),sum(9),sum(10)];
- /* 2. Semanal (lunes a domingo) */
- const f2=[],sk=new Set();
- M.forEach(o=>{const k=wkKey(o.r,o.w);if(sk.has(k))return;sk.add(k);
-  f2.push([o.r.n,o.r.a,o.w,wkEnd(o.w),H(A.W[k]),A.N[k],A.ST[k],H(A.B[k])])});
- /* 3. Detalle diario */
- const DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],f3=[],vis=new Set();
- M.forEach(o=>{const dk=key(o.r)+o.r.d,pri=!vis.has(dk);vis.add(dk);const c=o.c;
-  f3.push([o.r.n,o.r.a,o.r.d,DN[new Date(o.r.d+'T00:00:00Z').getUTCDay()],c.tipo,o.r.e||'',o.r.s||'',(o.r.desc||o.r.nr)?'':o.r.b,H(c.tot),H(c.night||0),H(c.xd||0),H(c.nrh||0),(pri&&!o.r.desc&&!o.r.nr)?1:0])});
- const wb=XLSX.utils.book_new();
- XLSX.utils.book_append_sheet(wb,hoja(T,sub,hd1,f1,t1,[16,16,13,11,12,10,13,15,11,15,13],[2,3,4,5,6,7,8,9,10]),'Resumen');
- XLSX.utils.book_append_sheet(wb,hoja(T,sub+'  ·  semanas de lunes a domingo',['Nombre','Apellido','Semana (lunes)','Semana (domingo)','Horas de la semana','Días trabajados','Estado','Balance vs 7 h/día'],f2,null,[16,16,14,15,14,11,10,12],[4,7]),'Semanal');
- XLSX.utils.book_append_sheet(wb,hoja(T,sub+'  ·  un renglón por empleado y día',['Nombre','Apellido','Fecha','Día','Tipo de día','Entrada','Salida','Break (min)','Horas laboradas','Nocturnas','Horas extra del día','Horas no remuneradas','Día de propina'],f3,null,[16,16,11,7,11,9,9,10,13,11,13,15,11],[8,9,10,11]),'Detalle diario');
- const name=(ft||'Todas')+', '+etq+' - reporte de recargos.xlsx';
- try{
-  let buf;try{buf=XLSX.write(wb,{bookType:'xlsx',type:'array'})}
-  catch(e1){buf=window.XLSX_BASE.write(wb,{bookType:'xlsx',type:'array'})}
-  const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),
-        file=new File([blob],name,{type:blob.type}),
-        dl=window.claude&&await claude.use('downloads');
-  if(dl){await dl.save({filename:name,data:blob})}
-  else if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name})}
-  else{const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-  say('✅ Excel listo',1,'er2')}
- catch(e){say(e&&(e.name==='AbortError'||e.code==='declined')?'Descarga cancelada.':'No se pudo generar la descarga.',0,'er2')}
-}
-$('x').onclick=exportar;
 render();
 /* Sugerencias de empleados ya registrados (evita escribir mal y duplicar) */
 function cal(mes,L){
