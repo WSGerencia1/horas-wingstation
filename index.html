@@ -597,6 +597,10 @@ $('imp').onchange=async e=>{
   render();lists();
   say('✅ Se cargaron '+ok+' registros'+(sk?' · '+sk+' omitidos (repetidos o incompletos)':'')+(ok?'. Elige la tienda en «Ver tienda» para verlos.':''),ok?1:0,'er3')}
  catch(err){say('El archivo no es un respaldo válido.',0,'er3')}};
+try{if(/[?&]borrar=todo/i.test(location.search)){
+ if(confirm('¿Borrar TODOS los registros guardados en este equipo?\n\nNo se puede deshacer. Lo que ya llegó a Drive no se toca.')){
+  ['ch','cola','avisado'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}
+ location.replace(location.pathname)}}catch(e){}
 loadLocal();lists();render();estadoSync('inicio');sincronizar();
 
 /* ---- Aviso diario: falta registrar lo de ayer ---- */
