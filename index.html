@@ -564,13 +564,14 @@ $('imp').onchange=async e=>{
  try{
   const j=JSON.parse(await f.text()),L=Array.isArray(j)?j:j.registros;
   if(!Array.isArray(L))throw 0;
-  let ok=0,sk=0,last=null;
+  let ok=0,sk=0,last=null;const nuevos=[];
   L.forEach(r=>{
    if(!r||!r.n||!r.a||!/^\d{4}-\d{2}-\d{2}$/.test(r.d||'')||(!r.desc&&!r.nr&&!(r.e&&r.s))){sk++;return}
    const ex=R.find(q=>fold(q.n)===fold(r.n)&&fold(q.a)===fold(r.a)),x={...r,n:ex?ex.n:r.n,a:ex?ex.a:r.a,b:r.b||0,ti:r.ti||$('ft').value,id:r.id||Date.now()*1000+Math.floor(Math.random()*1000)};
    if(R.some(q=>q.id===x.id||(key(q)===key(x)&&q.d===x.d))){sk++;return}
-   R.push(x);ok++;last=x});
+   R.push(x);nuevos.push(x);ok++;last=x});
   saveLocal();
+  nuevos.forEach(x=>COLA.push({k:'r',v:paraEnviar(x)}));saveCola();estadoSync();sincronizar();
   if(last){$('mes').value=last.d.slice(0,7);if([...$('ft').options].some(o=>o.value===last.ti))$('ft').value=last.ti}
   render();lists();
   say('✅ Se cargaron '+ok+' registros'+(sk?' · '+sk+' omitidos (repetidos o incompletos)':'')+(ok?'. Elige la tienda en «Ver tienda» para verlos.':''),ok?1:0,'er3')}
